@@ -1,0 +1,133 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <link
+  href="https://fonts.google.com/specimen/Great+Vibes"
+  rel="stylesheet">
+  <title> Love ❤️</title>
+
+  <style>
+body {
+  margin: 0;
+  padding: 0;
+  min-height: 100vh;
+  background: linear-gradient(to bottom, #ffdde1, #ee9ca7);
+  font-family: 'Great Vibes', cursive;
+  text-align: center;
+}
+
+.container {
+  margin-top: 120px;
+}
+
+h1 {
+  color: white;
+  font-size: 40px;
+  font-family: 'Great Vibes', cursive;
+}
+
+button {
+  padding: 12px 25px;
+  border-radius: 20px;
+  border: none;
+  background: white;
+  color: #ee9ca7;
+  font-size: 16px;
+  cursor: pointer;
+}
+
+button:hover {
+  background: #ffb6c1;
+  color: white;
+}
+
+#message {
+  display: none;
+  margin-top: 25px;
+  font-size: 20px;
+  color: white;
+  
+  max-width: 500px;
+  margin-left: auto;
+  margin-right: auto;
+}
+.photo-area {
+  position: relative;
+  height: 300px;
+  margin-top: 30px;
+}
+
+.pic {
+  position: absolute;
+  width: 140px;
+  border-radius: 15px;
+  box-shadow: 0 5px 15px rgba(0,0,0,0.3);
+}
+
+/* 3-photo scrapbook layout */
+
+.pic1 {
+  top: 20px;
+  left: 20%;
+  transform: rotate(-10deg);
+}
+
+.pic2 {
+  top: 120px;
+  left: 45%;
+  transform: rotate(8deg);
+}
+
+.pic3 {
+  top: 40px;
+  left: 70%;
+  transform: rotate(-6deg);
+}
+  </style>
+</head>
+
+<body>
+
+<div class="container">
+  <h1 id="title">Hey ❤️</h1>
+  <p>I made something for you...</p>
+
+  <button onclick="showMessage()">Click me 🎁</button>
+
+  <div id="message">
+    <p id="text"></p>
+    
+    <div class="photo-area">
+      <img src="photo1.jpg" class="pic pic1">
+      <img src="photo2.jpg" class="pic pic2">
+      <img src="photo3.jpg" class="pic pic3">
+    </div>
+  </div>
+<audio id="music" src="Humsafar song.mp3"></audio>
+
+<script>
+  const message = "Happy Birthday Bubu ❤️ You are a really amazing person.. I will always be thankful to God for giving me you.. I know I am not there with you to celebrate your birthday right now.. but from here I am virtually sending you lots of hugs and kisses.. You have been through a lot in the last few months and now finally everything is going as you planned.. you deserve every bit of this happiness.. and may God bless you with lots of health,love and prosperity.. and remember one thing.. I will always be with you.. love you.. care for you.. cherish you.. and celebrate you... I Love You ❤️🤗😘";
+    
+
+  let index = 0;
+
+  function showMessage() {
+  const msg = document.getElementById("message");
+  msg.style.display = "block";
+
+  document.getElementById("music").play();
+
+  typeText();
+  }
+
+  function typeText() {
+    if (index < message.length) {
+      document.getElementById("text").innerHTML += message.charAt(index);
+      index++;
+      setTimeout(typeText, 50);
+    }
+  }
+</script>
+
+</body>
+</html>
